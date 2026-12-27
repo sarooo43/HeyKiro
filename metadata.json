@@ -1,0 +1,6 @@
+{
+  "name": "HeyKiro",
+  "description": "Windows 10/11 Tauri v2 desktop AI companion with offline Whisper + Silero VAD push-to-talk, MCP tooling, OmniParser/frontier vision grounding, and animated 3D mascot guidance.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

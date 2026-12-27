@@ -1,0 +1,57 @@
+[package]
+name = "heykiro-desktop"
+version = "0.1.0"
+description = "HeyKiro — Windows 10/11 Tauri v2 desktop AI companion with offline Whisper + Silero VAD, MCP tooling, and 3D spatial guidance."
+edition = "2021"
+
+[lib]
+name = "heykiro_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+default = ["vulkan"]
+# Enables whisper.cpp Vulkan GPU acceleration on Windows AMD/NVIDIA/Intel GPUs
+vulkan = ["whisper-rs/vulkan"]
+cpu-only = []
+
+[dependencies]
+tauri = { version = "2" }
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+anyhow = "1"
+base64 = "0.22"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Screen capture & image scaling
+xcap = "0.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+# Windows audio capture, Silero VAD & offline whisper.cpp STT
+cpal = "0.15"
+whisper-rs = { version = "0.13", default-features = false }
+voice_activity_detector = "0.2"
+
+# Model Context Protocol (official Rust MCP SDK) & desktop context
+rmcp = { version = "0.1", features = ["server", "client", "macros"] }
+arboard = "3.4"
+reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+  "Win32_Foundation",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_System_Threading",
+  "Win32_UI_Accessibility",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
